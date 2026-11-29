@@ -12,7 +12,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Syne:wght@600;700;800&display=swap" rel="stylesheet">
   
   <!-- Stylesheet -->
-  <link rel="stylesheet" href="style.css?v=6.0" />
+  <link rel="stylesheet" href="style.css?v=7.0" />
 </head>
 <body>
 
@@ -105,7 +105,28 @@
                 <line x1="6" y1="6" x2="18" y2="18"/>
               </svg>
             </button>
+            <button id="search-jump-btn" class="search-jump-btn" title="Jump down to directory results" aria-label="Jump to directory results">
+              <span>View Results</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 5v14M19 12l-7 7-7-7"/>
+              </svg>
+            </button>
             <kbd class="search-kbd" id="search-kbd" title="Press / or Ctrl+K to search">/</kbd>
+          </div>
+
+          <!-- Instant Live Search Dropdown (Brings matches to the front) -->
+          <div id="search-dropdown" class="search-dropdown hidden" role="listbox" aria-label="Instant search results">
+            <div class="dropdown-header">
+              <span class="dropdown-header-title">Instant Matches</span>
+              <span id="dropdown-count-badge" class="dropdown-count-badge">0 found</span>
+            </div>
+            <div id="search-dropdown-list" class="search-dropdown-list">
+              <!-- Dynamically populated by script.js -->
+            </div>
+            <div id="search-dropdown-footer" class="search-dropdown-footer">
+              <span>Press <kbd>Enter</kbd> to jump to directory view</span>
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M19 12l-7 7-7-7"/></svg>
+            </div>
           </div>
         </div>
 
@@ -354,6 +375,22 @@
           <span class="meta-dot"></span>
           <span id="results-count-text" class="results-count-text">Loading directory systems...</span>
         </div>
+        
+        <div class="directory-quick-search-box">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="text"
+            id="directory-search-input"
+            class="directory-search-input"
+            placeholder="Quick search in directory..."
+            autocomplete="off"
+            aria-label="Quick search directory"
+          />
+        </div>
+
         <button id="reset-filters-btn" class="reset-link hidden">
           Reset all filters
         </button>
@@ -433,6 +470,6 @@
   <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
 
   <!-- Main JavaScript File -->
-  <script src="script.js?v=6.0"></script>
+  <script src="script.js?v=7.0"></script>
 </body>
 </html>

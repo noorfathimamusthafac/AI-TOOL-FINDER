@@ -534,6 +534,12 @@ const dom = {
   themeText: document.getElementById('theme-text'),
   searchInput: document.getElementById('search-input'),
   clearSearchBtn: document.getElementById('clear-search-btn'),
+  searchJumpBtn: document.getElementById('search-jump-btn'),
+  searchDropdown: document.getElementById('search-dropdown'),
+  searchDropdownList: document.getElementById('search-dropdown-list'),
+  dropdownCountBadge: document.getElementById('dropdown-count-badge'),
+  searchDropdownFooter: document.getElementById('search-dropdown-footer'),
+  directorySearchInput: document.getElementById('directory-search-input'),
   categoryPills: document.getElementById('category-pills'),
   pricingFilter: document.getElementById('pricing-filter'),
   toggleFeaturedBtn: document.getElementById('toggle-featured-btn'),
@@ -678,7 +684,7 @@ function updateCategoryPillsCount() {
 function getFilteredTools() {
   const query = state.searchQuery.trim().toLowerCase();
 
-  return state.tools.filter(tool => {
+  const filtered = state.tools.filter(tool => {
     // 1. Text Search
     if (query) {
       const nameMatch = tool.name.toLowerCase().includes(query);
@@ -713,6 +719,40 @@ function getFilteredTools() {
 
     return true;
   });
+
+  // Relevance Ranking: When searching, bring exact & most relevant matches directly to the front
+  if (query) {
+    filtered.sort((a, b) => {
+      const nameA = a.name.toLowerCase();
+      const nameB = b.name.toLowerCase();
+
+      // 1. Exact name match comes first
+      if (nameA === query && nameB !== query) return -1;
+      if (nameA !== query && nameB === query) return 1;
+
+      // 2. Starts with name comes second
+      const startsA = nameA.startsWith(query);
+      const startsB = nameB.startsWith(query);
+      if (startsA && !startsB) return -1;
+      if (!startsA && startsB) return 1;
+
+      // 3. Name contains query
+      const incA = nameA.includes(query);
+      const incB = nameB.includes(query);
+      if (incA && !incB) return -1;
+      if (!incA && incB) return 1;
+
+      // 4. Exact tag match
+      const tagA = a.tags?.some(t => t.toLowerCase() === query);
+      const tagB = b.tags?.some(t => t.toLowerCase() === query);
+      if (tagA && !tagB) return -1;
+      if (!tagA && tagB) return 1;
+
+      return 0;
+    });
+  }
+
+  return filtered;
 }
 
 /* ==========================================================================
@@ -787,11 +827,100 @@ function getPricingBadgeClass(pricing) {
 }
 
 /* ==========================================================================
+   Search Dropdown & Viewport Navigation (Bring Search to Front)
+   ========================================================================== */
+function scrollToDirectory(targetToolId = null) {
+  dom.searchDropdown?.classList.add('hidden');
+
+  if (targetToolId) {
+    const card = document.querySelector(`.tool-card[data-id="${targetToolId}"]`);
+    if (card) {
+      card.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      card.classList.remove('card-flash-highlight');
+      void card.offsetWidth; // Trigger DOM reflow
+      card.classList.add('card-flash-highlight');
+      setTimeout(() => card.classList.remove('card-flash-highlight'), 2000);
+      return;
+    }
+  }
+
+  const target = document.getElementById('directory-block') || document.getElementById('categories-block');
+  if (target) {
+    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+}
+
+function renderSearchDropdown(filteredTools) {
+  if (!dom.searchDropdown || !dom.searchDropdownList) return;
+
+  const query = state.searchQuery.trim();
+  if (!query) {
+    dom.searchDropdown.classList.add('hidden');
+    return;
+  }
+
+  dom.searchDropdown.classList.remove('hidden');
+  if (dom.dropdownCountBadge) {
+    dom.dropdownCountBadge.textContent = `${filteredTools.length} ${filteredTools.length === 1 ? 'match' : 'matches'}`;
+  }
+
+  if (filteredTools.length === 0) {
+    dom.searchDropdownList.innerHTML = `
+      <div class="dropdown-empty-msg">
+        No systems found matching "${escapeHtml(query)}". Try another capability or term.
+      </div>
+    `;
+    return;
+  }
+
+  const topMatches = filteredTools.slice(0, 5);
+  dom.searchDropdownList.innerHTML = topMatches.map(tool => {
+    const mono = getInitials(tool.name);
+    const monoClass = getMonogramClass(tool.category);
+    const tagClass = getCategoryTagClass(tool.category);
+    const pricingClass = getPricingBadgeClass(tool.pricing);
+    const highlightedName = highlightMatches(tool.name, query);
+
+    return `
+      <div class="dropdown-item" data-tool-id="${escapeHtml(tool.id)}" role="option" tabindex="0">
+        <div class="dropdown-item-left">
+          <div class="dropdown-item-mono ${monoClass}">${mono}</div>
+          <div class="dropdown-item-info">
+            <span class="dropdown-item-name">${highlightedName}</span>
+            <div class="dropdown-item-meta">
+              <span class="dropdown-item-category ${tagClass}">${tool.category}</span>
+              <span class="dropdown-item-pricing ${pricingClass}">${tool.pricing}</span>
+            </div>
+          </div>
+        </div>
+        <div class="dropdown-item-right">
+          <a href="${tool.website}" target="_blank" rel="noopener noreferrer" class="dropdown-visit-btn" onclick="event.stopPropagation()">
+            <span>Visit</span>
+            <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+          </a>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+
+/* ==========================================================================
    Rendering View
    ========================================================================== */
 function renderTools() {
   const filtered = getFilteredTools();
   const total = state.tools.length;
+
+  // Render Live Instant Dropdown (brings matches to front immediately)
+  renderSearchDropdown(filtered);
+
+  // Keep both search inputs in sync
+  if (dom.searchInput && dom.searchInput.value !== state.searchQuery) {
+    dom.searchInput.value = state.searchQuery;
+  }
+  if (dom.directorySearchInput && dom.directorySearchInput.value !== state.searchQuery) {
+    dom.directorySearchInput.value = state.searchQuery;
+  }
 
   // Status text update
   let statusText = `Showing ${filtered.length} of ${total} tools`;
@@ -950,6 +1079,7 @@ function setupEventListeners() {
         state.searchQuery = '';
         if (dom.searchInput) dom.searchInput.value = '';
         dom.clearSearchBtn?.classList.add('hidden');
+        dom.searchDropdown?.classList.add('hidden');
         renderTools();
       }
       dom.searchInput?.blur();
@@ -973,18 +1103,79 @@ function setupEventListeners() {
     }
   });
 
-  // 1. Search input
+  // 1. Hero Search Input
   dom.searchInput?.addEventListener('input', (e) => {
     state.searchQuery = e.target.value;
+    if (dom.directorySearchInput) dom.directorySearchInput.value = state.searchQuery;
     dom.clearSearchBtn?.classList.toggle('hidden', state.searchQuery.length === 0);
     renderTools();
+  });
+
+  // Focus on hero search input re-opens dropdown if there's an active query
+  dom.searchInput?.addEventListener('focus', () => {
+    if (state.searchQuery.trim().length > 0) {
+      renderTools();
+    }
+  });
+
+  // Enter key on Hero Search jumps smoothly down to directory view
+  dom.searchInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      scrollToDirectory();
+    }
+  });
+
+  // Jump button in Hero Search bar
+  dom.searchJumpBtn?.addEventListener('click', () => {
+    scrollToDirectory();
+  });
+
+  // Directory In-Line Quick Search Input
+  dom.directorySearchInput?.addEventListener('input', (e) => {
+    state.searchQuery = e.target.value;
+    if (dom.searchInput) dom.searchInput.value = state.searchQuery;
+    dom.clearSearchBtn?.classList.toggle('hidden', state.searchQuery.length === 0);
+    renderTools();
+  });
+
+  dom.directorySearchInput?.addEventListener('keydown', (e) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      scrollToDirectory();
+    }
+  });
+
+  // Search Dropdown List item click
+  dom.searchDropdownList?.addEventListener('click', (e) => {
+    const item = e.target.closest('.dropdown-item');
+    if (item) {
+      const toolId = item.getAttribute('data-tool-id');
+      if (toolId) {
+        scrollToDirectory(toolId);
+      }
+    }
+  });
+
+  // Search Dropdown Footer click
+  dom.searchDropdownFooter?.addEventListener('click', () => {
+    scrollToDirectory();
+  });
+
+  // Close search dropdown on click outside
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search-box-wrapper')) {
+      dom.searchDropdown?.classList.add('hidden');
+    }
   });
 
   // Clear search button
   dom.clearSearchBtn?.addEventListener('click', () => {
     state.searchQuery = '';
     if (dom.searchInput) dom.searchInput.value = '';
+    if (dom.directorySearchInput) dom.directorySearchInput.value = '';
     dom.clearSearchBtn?.classList.add('hidden');
+    dom.searchDropdown?.classList.add('hidden');
     dom.searchInput?.focus();
     renderTools();
   });
