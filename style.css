@@ -212,7 +212,8 @@ button, input, select {
   background-color: var(--c-deep-navy);
   color: #ffffff;
   position: relative;
-  overflow: hidden;
+  overflow: visible;
+  z-index: 50;
   border-bottom: 4px solid var(--c-electric-blue);
 }
 
