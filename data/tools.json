@@ -7,7 +7,11 @@
     "description": "Conversational AI by OpenAI for advanced dialogue, reasoning, writing, coding assistance, and creative ideation.",
     "website": "https://chatgpt.com",
     "featured": true,
-    "tags": ["Conversation", "Assistant", "Reasoning"]
+    "tags": [
+      "Conversation",
+      "Assistant",
+      "Reasoning"
+    ]
   },
   {
     "id": "claude",
@@ -17,7 +21,11 @@
     "description": "Next-generation AI assistant by Anthropic known for deep reasoning, nuance, large context windows, and code analysis.",
     "website": "https://claude.ai",
     "featured": true,
-    "tags": ["Reasoning", "Analysis", "Writing"]
+    "tags": [
+      "Reasoning",
+      "Analysis",
+      "Writing"
+    ]
   },
   {
     "id": "gemini",
@@ -27,37 +35,53 @@
     "description": "Google's multimodal flagship AI designed to reason seamlessly across text, code, audio, images, and video.",
     "website": "https://gemini.google.com",
     "featured": true,
-    "tags": ["Multimodal", "Google", "Research"]
+    "tags": [
+      "Multimodal",
+      "Google",
+      "Research"
+    ]
   },
   {
-    "id": "perplexity",
-    "name": "Perplexity",
-    "category": "Research",
+    "id": "deepseek",
+    "name": "DeepSeek",
+    "category": "AI Chatbots",
     "pricing": "Free",
-    "description": "Conversational search and discovery engine delivering structured answers with verified web citations and sources.",
-    "website": "https://www.perplexity.ai",
+    "description": "Open-weight reasoning and coding frontier model delivering state-of-the-art math, logic, and code generation.",
+    "website": "https://chat.deepseek.com",
     "featured": true,
-    "tags": ["Search", "Citations", "Fact-Checking"]
+    "tags": [
+      "Open Weights",
+      "Reasoning",
+      "Mathematics"
+    ]
   },
   {
-    "id": "canva-ai",
-    "name": "Canva Magic Studio",
-    "category": "Image Generation",
-    "pricing": "Free",
-    "description": "Creative visual suite with generative AI for image synthesis, presentation design, background removal, and editing.",
-    "website": "https://www.canva.com",
-    "featured": true,
-    "tags": ["Design", "Graphics", "Marketing"]
-  },
-  {
-    "id": "notion-ai",
-    "name": "Notion AI",
-    "category": "Productivity",
+    "id": "grok",
+    "name": "Grok",
+    "category": "AI Chatbots",
     "pricing": "Paid",
-    "description": "Integrated connected workspace AI for document drafting, meeting summary extraction, and workspace Q&A.",
-    "website": "https://www.notion.so/product/ai",
+    "description": "Conversational intelligence system by xAI with real-time news search, uncensored perspectives, and image synthesis.",
+    "website": "https://x.ai",
     "featured": false,
-    "tags": ["Workspace", "Notes", "Summarization"]
+    "tags": [
+      "Real-Time",
+      "xAI",
+      "Search"
+    ]
+  },
+  {
+    "id": "poe",
+    "name": "Poe by Quora",
+    "category": "AI Chatbots",
+    "pricing": "Free",
+    "description": "Unified platform providing multi-bot access to Claude 3.5, GPT-4o, Gemini 1.5 Pro, and user-crafted custom personas.",
+    "website": "https://poe.com",
+    "featured": false,
+    "tags": [
+      "Multi-Model",
+      "Bots",
+      "Aggregator"
+    ]
   },
   {
     "id": "github-copilot",
@@ -67,7 +91,11 @@
     "description": "AI pair programmer providing context-aware code autocomplete, unit test generation, and CLI terminal assistance.",
     "website": "https://github.com/features/copilot",
     "featured": true,
-    "tags": ["Autocomplete", "Development", "Debugging"]
+    "tags": [
+      "Autocomplete",
+      "Development",
+      "Debugging"
+    ]
   },
   {
     "id": "cursor",
@@ -77,7 +105,11 @@
     "description": "AI-first code editor with codebase-wide indexing, natural language editing, multi-file refactoring, and terminal AI.",
     "website": "https://www.cursor.com",
     "featured": true,
-    "tags": ["IDE", "Multi-file", "Refactor"]
+    "tags": [
+      "IDE",
+      "Multi-file",
+      "Refactor"
+    ]
   },
   {
     "id": "v0",
@@ -87,27 +119,81 @@
     "description": "Generative UI system by Vercel that turns natural language prompts into production-ready React, Tailwind, and Next.js code.",
     "website": "https://v0.dev",
     "featured": true,
-    "tags": ["React", "UI Components", "Tailwind"]
+    "tags": [
+      "React",
+      "UI Components",
+      "Tailwind"
+    ]
   },
   {
-    "id": "runway",
-    "name": "Runway Gen-3",
-    "category": "Video Generation",
+    "id": "windsurf",
+    "name": "Windsurf Editor",
+    "category": "Coding",
     "pricing": "Free",
-    "description": "Generative video and creative suite supporting text-to-video, image-to-video, camera motion controls, and VFX tools.",
-    "website": "https://runwayml.com",
+    "description": "Agentic IDE by Codeium featuring Cascade flows, deep repository indexing, and autonomous multi-file refactoring.",
+    "website": "https://codeium.com/windsurf",
     "featured": true,
-    "tags": ["Video Synthesis", "Motion", "VFX"]
+    "tags": [
+      "Agentic IDE",
+      "Cascade",
+      "Multi-File"
+    ]
   },
   {
-    "id": "sora",
-    "name": "Sora",
-    "category": "Video Generation",
+    "id": "replit-agent",
+    "name": "Replit Agent",
+    "category": "Coding",
     "pricing": "Paid",
-    "description": "OpenAI's high-definition video model capable of generating complex scenes with realistic physics, characters, and motion.",
-    "website": "https://openai.com/sora",
+    "description": "Autonomous software development agent that plans, writes, debugs, and deploys full-stack apps from natural language.",
+    "website": "https://replit.com",
+    "featured": false,
+    "tags": [
+      "Autonomous",
+      "Full-Stack",
+      "Deployment"
+    ]
+  },
+  {
+    "id": "bolt-new",
+    "name": "Bolt.new",
+    "category": "Coding",
+    "pricing": "Free",
+    "description": "In-browser AI web development environment by StackBlitz that scaffolds, runs, and edits full-stack web applications.",
+    "website": "https://bolt.new",
+    "featured": false,
+    "tags": [
+      "Browser IDE",
+      "WebContainer",
+      "Full-Stack"
+    ]
+  },
+  {
+    "id": "lovable",
+    "name": "Lovable",
+    "category": "Coding",
+    "pricing": "Paid",
+    "description": "Full-stack AI software engineer for building scalable web applications from design prompts and collaborative feedback.",
+    "website": "https://lovable.dev",
+    "featured": false,
+    "tags": [
+      "Full-Stack",
+      "Rapid Prototyping",
+      "Builder"
+    ]
+  },
+  {
+    "id": "canva-ai",
+    "name": "Canva Magic Studio",
+    "category": "Image Generation",
+    "pricing": "Free",
+    "description": "Creative visual suite with generative AI for image synthesis, presentation design, background removal, and editing.",
+    "website": "https://www.canva.com",
     "featured": true,
-    "tags": ["Photorealism", "High-Definition", "OpenAI"]
+    "tags": [
+      "Design",
+      "Graphics",
+      "Marketing"
+    ]
   },
   {
     "id": "midjourney",
@@ -117,7 +203,11 @@
     "description": "Premier generative AI art lab known for artistic depth, photorealistic textures, lighting nuance, and stylistic control.",
     "website": "https://www.midjourney.com",
     "featured": true,
-    "tags": ["Art", "Photorealism", "Creative"]
+    "tags": [
+      "Art",
+      "Photorealism",
+      "Creative"
+    ]
   },
   {
     "id": "stable-diffusion",
@@ -127,7 +217,151 @@
     "description": "Open-weight foundational image generation model ecosystem supporting customizable fine-tunes, LoRAs, and local runs.",
     "website": "https://stability.ai",
     "featured": false,
-    "tags": ["Open Source", "Local AI", "Customizable"]
+    "tags": [
+      "Open Source",
+      "Local AI",
+      "Customizable"
+    ]
+  },
+  {
+    "id": "flux",
+    "name": "FLUX.1",
+    "category": "Image Generation",
+    "pricing": "Free",
+    "description": "Open-weight foundational image generation model by Black Forest Labs renowned for crisp typographic rendering and realism.",
+    "website": "https://blackforestlabs.ai",
+    "featured": true,
+    "tags": [
+      "Photorealism",
+      "Typography",
+      "Open Source"
+    ]
+  },
+  {
+    "id": "ideogram",
+    "name": "Ideogram 2.0",
+    "category": "Image Generation",
+    "pricing": "Free",
+    "description": "Creative visual synthesis engine tailored for coherent in-image text, typography, graphic design, and brand posters.",
+    "website": "https://ideogram.ai",
+    "featured": false,
+    "tags": [
+      "Typography",
+      "Graphic Design",
+      "Posters"
+    ]
+  },
+  {
+    "id": "runway",
+    "name": "Runway Gen-3",
+    "category": "Video Generation",
+    "pricing": "Free",
+    "description": "Generative video and creative suite supporting text-to-video, image-to-video, camera motion controls, and VFX tools.",
+    "website": "https://runwayml.com",
+    "featured": true,
+    "tags": [
+      "Video Synthesis",
+      "Motion",
+      "VFX"
+    ]
+  },
+  {
+    "id": "sora",
+    "name": "Sora",
+    "category": "Video Generation",
+    "pricing": "Paid",
+    "description": "OpenAI's high-definition video model capable of generating complex scenes with realistic physics, characters, and motion.",
+    "website": "https://openai.com/sora",
+    "featured": true,
+    "tags": [
+      "Photorealism",
+      "High-Definition",
+      "OpenAI"
+    ]
+  },
+  {
+    "id": "kling-ai",
+    "name": "Kling AI",
+    "category": "Video Generation",
+    "pricing": "Free",
+    "description": "Next-generation video synthesis engine generating cinematic physics simulations, 1080p clips, and expressive character motion.",
+    "website": "https://klingai.org",
+    "featured": true,
+    "tags": [
+      "Text to Video",
+      "Simulation",
+      "1080p"
+    ]
+  },
+  {
+    "id": "luma-dream-machine",
+    "name": "Luma Dream Machine",
+    "category": "Video Generation",
+    "pricing": "Free",
+    "description": "High-fidelity video generation engine creating smooth camera motions, consistent 3D scenes, and rapid cinematic outputs.",
+    "website": "https://lumalabs.ai/dream-machine",
+    "featured": false,
+    "tags": [
+      "Cinematic",
+      "3D Motion",
+      "Camera Control"
+    ]
+  },
+  {
+    "id": "perplexity",
+    "name": "Perplexity",
+    "category": "Research",
+    "pricing": "Free",
+    "description": "Conversational search and discovery engine delivering structured answers with verified web citations and sources.",
+    "website": "https://www.perplexity.ai",
+    "featured": true,
+    "tags": [
+      "Search",
+      "Citations",
+      "Fact-Checking"
+    ]
+  },
+  {
+    "id": "consensus",
+    "name": "Consensus",
+    "category": "Research",
+    "pricing": "Free",
+    "description": "AI-powered academic search engine that extracts and aggregates consensus answers directly from peer-reviewed scientific papers.",
+    "website": "https://consensus.app",
+    "featured": false,
+    "tags": [
+      "Academic",
+      "Peer-Reviewed",
+      "Evidence"
+    ]
+  },
+  {
+    "id": "elicit",
+    "name": "Elicit",
+    "category": "Research",
+    "pricing": "Free",
+    "description": "AI research assistant that automates literature reviews, synthesizes paper claims across 200M+ publications, and extracts data.",
+    "website": "https://elicit.com",
+    "featured": true,
+    "tags": [
+      "Literature Review",
+      "Academic",
+      "Citations"
+    ]
+  },
+  {
+    "id": "scite",
+    "name": "Scite.ai",
+    "category": "Research",
+    "pricing": "Paid",
+    "description": "Research evaluation platform providing Smart Citations that show whether scientific claims are supported or contrasted.",
+    "website": "https://scite.ai",
+    "featured": false,
+    "tags": [
+      "Smart Citations",
+      "Peer Review",
+      "Verification"
+    ]
   },
   {
     "id": "grammarly",
@@ -137,7 +371,11 @@
     "description": "AI writing companion providing grammar correction, tone adjustment, conciseness feedback, and contextual rewrite recommendations.",
     "website": "https://www.grammarly.com",
     "featured": false,
-    "tags": ["Grammar", "Clarity", "Tone"]
+    "tags": [
+      "Grammar",
+      "Clarity",
+      "Tone"
+    ]
   },
   {
     "id": "jasper",
@@ -147,96 +385,122 @@
     "description": "Enterprise marketing AI platform that generates brand-aligned blog posts, social campaigns, ads, and SEO content.",
     "website": "https://www.jasper.ai",
     "featured": false,
-    "tags": ["Marketing", "Copywriting", "SEO"]
-  },
-  {
-    "id": "elevenlabs",
-    "name": "ElevenLabs",
-    "category": "Productivity",
-    "pricing": "Free",
-    "description": "Realistic voice synthesis, voice cloning, multilingual speech translation, and sound effects generation platform.",
-    "website": "https://elevenlabs.io",
-    "featured": true,
-    "tags": ["Voice", "Text-to-Speech", "Audio"]
-  },
-  {
-    "id": "suno",
-    "name": "Suno",
-    "category": "Productivity",
-    "pricing": "Free",
-    "description": "Generative audio platform creating full-fidelity musical tracks with lyrics, vocals, and instruments from text prompts.",
-    "website": "https://suno.com",
-    "featured": false,
-    "tags": ["Music", "Vocals", "Composition"]
-  },
-  {
-    "id": "otter-ai",
-    "name": "Otter.ai",
-    "category": "Productivity",
-    "pricing": "Free",
-    "description": "Automated meeting assistant that joins calls, transcribes conversations in real-time, and extracts key action items.",
-    "website": "https://otter.ai",
-    "featured": false,
-    "tags": ["Transcription", "Meetings", "Action Items"]
-  },
-  {
-    "id": "descript",
-    "name": "Descript",
-    "category": "Productivity",
-    "pricing": "Free",
-    "description": "All-in-one video and podcast editor where you edit audio and video as easily as editing a text transcript.",
-    "website": "https://www.descript.com",
-    "featured": false,
-    "tags": ["Podcast", "Video Editing", "Transcription"]
+    "tags": [
+      "Marketing",
+      "Copywriting",
+      "SEO"
+    ]
   },
   {
     "id": "deepl",
     "name": "DeepL",
     "category": "Writing",
     "pricing": "Free",
-    "description": "High-accuracy neural machine translation and writing refinement tool supporting dozens of global languages.",
+    "description": "High-accuracy neural machine translation and multilingual writing assistant known for natural nuance and idioms.",
     "website": "https://www.deepl.com",
     "featured": false,
-    "tags": ["Translation", "Languages", "Precision"]
+    "tags": [
+      "Translation",
+      "Multilingual",
+      "Localization"
+    ]
   },
   {
-    "id": "replit-agent",
-    "name": "Replit Agent",
-    "category": "Coding",
+    "id": "copy-ai",
+    "name": "Copy.ai",
+    "category": "Writing",
+    "pricing": "Free",
+    "description": "AI platform for go-to-market teams to generate long-form marketing content, social ad copy, and automated outreach sequences.",
+    "website": "https://www.copy.ai",
+    "featured": false,
+    "tags": [
+      "Marketing",
+      "Copywriting",
+      "Workflows"
+    ]
+  },
+  {
+    "id": "notion-ai",
+    "name": "Notion AI",
+    "category": "Productivity",
     "pricing": "Paid",
-    "description": "Autonomous coding agent that builds, configures, and deploys full-stack software applications from natural language prompts.",
-    "website": "https://replit.com",
-    "featured": true,
-    "tags": ["Full-stack", "Deployment", "Autonomous"]
-  },
-  {
-    "id": "bolt-new",
-    "name": "Bolt.new",
-    "category": "Coding",
-    "pricing": "Free",
-    "description": "In-browser development sandbox powered by WebContainers that prompts, executes, and deploys full-stack web applications.",
-    "website": "https://bolt.new",
-    "featured": true,
-    "tags": ["WebContainers", "Full-Stack", "Instant Preview"]
-  },
-  {
-    "id": "lovable",
-    "name": "Lovable",
-    "category": "Coding",
-    "pricing": "Free",
-    "description": "Full-stack AI software engineer that creates complete web applications with backend, auth, and database integration.",
-    "website": "https://lovable.dev",
+    "description": "Integrated connected workspace AI for document drafting, meeting summary extraction, and workspace Q&A.",
+    "website": "https://www.notion.so/product/ai",
     "featured": false,
-    "tags": ["App Builder", "Full-Stack", "Fast"]
+    "tags": [
+      "Workspace",
+      "Notes",
+      "Summarization"
+    ]
   },
   {
-    "id": "consensus",
-    "name": "Consensus",
-    "category": "Research",
+    "id": "elevenlabs",
+    "name": "ElevenLabs",
+    "category": "Productivity",
     "pricing": "Free",
-    "description": "Academic search engine using AI to extract verified findings, consensus summaries, and citations from peer-reviewed papers.",
-    "website": "https://consensus.app",
+    "description": "Leading voice AI technology for lifelike speech synthesis, voice cloning, audiobooks, and real-time multilingual dubbing.",
+    "website": "https://elevenlabs.io",
+    "featured": true,
+    "tags": [
+      "Voice Synthesis",
+      "Audio",
+      "Dubbing"
+    ]
+  },
+  {
+    "id": "suno",
+    "name": "Suno AI",
+    "category": "Productivity",
+    "pricing": "Free",
+    "description": "Generative music system creating full-length songs with vocals, instruments, lyrics, and production from text descriptions.",
+    "website": "https://suno.com",
+    "featured": true,
+    "tags": [
+      "Music Synthesis",
+      "Audio",
+      "Composition"
+    ]
+  },
+  {
+    "id": "otter-ai",
+    "name": "Otter.ai",
+    "category": "Productivity",
+    "pricing": "Free",
+    "description": "Automated meeting transcription assistant that records audio, generates summaries, and captures action items in real time.",
+    "website": "https://otter.ai",
     "featured": false,
-    "tags": ["Academic", "Science", "Peer-Reviewed"]
+    "tags": [
+      "Transcription",
+      "Meetings",
+      "Summarization"
+    ]
+  },
+  {
+    "id": "descript",
+    "name": "Descript",
+    "category": "Productivity",
+    "pricing": "Free",
+    "description": "All-in-one video and podcast editor where you edit audio and video as simply as editing a text document.",
+    "website": "https://www.descript.com",
+    "featured": false,
+    "tags": [
+      "Podcasting",
+      "Video Editing",
+      "Transcription"
+    ]
+  },
+  {
+    "id": "gamma",
+    "name": "Gamma App",
+    "category": "Productivity",
+    "pricing": "Free",
+    "description": "Generative canvas for presentations, documents, and web pages with one-click styling and responsive interactive layouts.",
+    "website": "https://gamma.app",
+    "featured": true,
+    "tags": [
+      "Presentations",
+      "Docs",
+      "Interactive"
+    ]
   }
 ]
